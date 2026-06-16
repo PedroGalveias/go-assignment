@@ -1,0 +1,14 @@
+meta {
+  name: List Lessons by Chapter
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/chapters/{{chapterId}}/lessons
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

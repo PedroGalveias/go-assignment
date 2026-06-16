@@ -1,0 +1,14 @@
+meta {
+  name: Delete Course
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/courses/{{courseId}}
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

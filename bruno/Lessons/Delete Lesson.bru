@@ -1,0 +1,14 @@
+meta {
+  name: Delete Lesson
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/lessons/{{lessonId}}
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

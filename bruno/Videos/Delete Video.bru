@@ -1,0 +1,14 @@
+meta {
+  name: Delete Video
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/videos/{{videoId}}
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

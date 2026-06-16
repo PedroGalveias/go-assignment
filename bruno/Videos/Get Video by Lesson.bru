@@ -1,0 +1,14 @@
+meta {
+  name: Get Video by Lesson
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/lessons/{{lessonId}}/video
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

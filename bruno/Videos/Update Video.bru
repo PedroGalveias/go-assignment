@@ -1,0 +1,25 @@
+meta {
+  name: Update Video
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/videos/{{videoId}}
+  body: json
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Intro video (updated)",
+    "description": "Updated description",
+    "file_id": "file-abc-123",
+    "subtitle_text": "Aktualisierter Untertiteltext"
+  }
+}

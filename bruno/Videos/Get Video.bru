@@ -1,0 +1,14 @@
+meta {
+  name: Get Video
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/videos/{{videoId}}
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

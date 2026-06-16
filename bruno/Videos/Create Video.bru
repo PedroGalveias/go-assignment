@@ -1,0 +1,31 @@
+meta {
+  name: Create Video
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/lessons/{{lessonId}}/video
+  body: json
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Intro video",
+    "description": "Welcome to the course",
+    "file_id": "file-abc-123",
+    "subtitle_text": "Hallo und willkommen zu diesem Kurs"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("videoId", res.body.id);
+  }
+}

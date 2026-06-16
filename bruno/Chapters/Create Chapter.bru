@@ -1,0 +1,30 @@
+meta {
+  name: Create Chapter
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/courses/{{courseId}}/chapters
+  body: json
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Introduction",
+    "position": 0,
+    "parent_chapter_id": null
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("chapterId", res.body.id);
+  }
+}

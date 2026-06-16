@@ -1,0 +1,14 @@
+meta {
+  name: Get Chapter
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/chapters/{{chapterId}}
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

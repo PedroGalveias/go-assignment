@@ -1,0 +1,14 @@
+meta {
+  name: List Chapters by Course
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/courses/{{courseId}}/chapters
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

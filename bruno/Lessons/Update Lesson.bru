@@ -1,0 +1,23 @@
+meta {
+  name: Update Lesson
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/lessons/{{lessonId}}
+  body: json
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "What is Go? (updated)",
+    "position": 1
+  }
+}

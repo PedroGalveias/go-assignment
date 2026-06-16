@@ -1,0 +1,24 @@
+meta {
+  name: Update Chapter
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/chapters/{{chapterId}}
+  body: json
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Introduction (updated)",
+    "position": 1,
+    "parent_chapter_id": null
+  }
+}

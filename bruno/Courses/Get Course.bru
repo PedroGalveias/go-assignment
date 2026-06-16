@@ -1,0 +1,14 @@
+meta {
+  name: Get Course
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/courses/{{courseId}}
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+}

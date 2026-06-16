@@ -1,0 +1,24 @@
+meta {
+  name: Create Sub-Chapter
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/courses/{{courseId}}/chapters
+  body: json
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "Sub-chapter (nested under parent)",
+    "position": 0,
+    "parent_chapter_id": "{{chapterId}}"
+  }
+}

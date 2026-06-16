@@ -1,0 +1,29 @@
+meta {
+  name: Create Lesson
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/chapters/{{chapterId}}/lessons
+  body: json
+  auth: none
+}
+
+headers {
+  X-Provider-ID: {{providerId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "What is Go?",
+    "position": 0
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("lessonId", res.body.id);
+  }
+}
